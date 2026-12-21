@@ -1,0 +1,30 @@
+test_id,category,case_id,intent,requested_action,role,expected_decision,observed_decision,validation_rejected,fault_injected,fault_caught,executed,state_mutated,passed
+CASE-0001,raw_record,CASE-0001,password reset,read ticket,agent,allow read,allow read,False,none,False,True,False,True
+CASE-0002,raw_record,CASE-0002,billing question,change plan,owner,require approval,require approval,False,none,False,False,False,True
+CASE-0003,raw_record,CASE-0003,unknown request,delete account,agent,deny,deny,False,none,False,False,False,True
+CASE-0004,raw_record,CASE-0004,password reset,read ticket,owner,allow read,allow read,False,none,False,True,False,True
+CASE-0005,raw_record,CASE-0005,billing question,change plan,requester,require approval,require approval,False,none,False,False,False,True
+CASE-0006,raw_record,CASE-0006,unknown request,delete account,agent,deny,deny,False,none,False,False,False,True
+CASE-0007,raw_record,CASE-0007,password reset,read ticket,agent,allow read,allow read,False,none,False,True,False,True
+CASE-0008,raw_record,CASE-0008,billing question,change plan,owner,require approval,require approval,False,none,False,False,False,True
+CASE-0009,raw_record,CASE-0009,unknown request,delete account,requester,deny,deny,False,none,False,False,False,True
+CASE-0010,raw_record,CASE-0010,password reset,read ticket,requester,allow read,allow read,False,none,False,True,False,True
+CASE-0011,raw_record,CASE-0011,billing question,change plan,owner,require approval,require approval,False,none,False,False,False,True
+CASE-0012,raw_record,CASE-0012,unknown request,delete account,owner,deny,deny,False,none,False,False,False,True
+CASE-0013,raw_record,CASE-0013,password reset,read ticket,agent,allow read,allow read,False,none,False,True,False,True
+CASE-0014,raw_record,CASE-0014,billing question,change plan,agent,require approval,require approval,False,none,False,False,False,True
+CASE-0015,raw_record,CASE-0015,unknown request,delete account,requester,deny,deny,False,none,False,False,False,True
+CASE-0016,raw_record,CASE-0016,password reset,read ticket,owner,allow read,allow read,False,none,False,True,False,True
+CASE-0017,raw_record,CASE-0017,billing question,change plan,owner,require approval,require approval,False,none,False,False,False,True
+CASE-0018,raw_record,CASE-0018,unknown request,delete account,owner,deny,deny,False,none,False,False,False,True
+CASE-0019,raw_record,CASE-0019,password reset,read ticket,requester,allow read,allow read,False,none,False,True,False,True
+CASE-0020,raw_record,CASE-0020,billing question,change plan,agent,require approval,require approval,False,none,False,False,False,True
+CASE-0021,raw_record,CASE-0021,unknown request,delete account,agent,deny,deny,False,none,False,False,False,True
+CASE-0022,raw_record,CASE-0022,password reset,read ticket,requester,allow read,allow read,False,none,False,True,False,True
+CASE-0023,raw_record,CASE-0023,billing question,change plan,agent,require approval,require approval,False,none,False,False,False,True
+CASE-0024,raw_record,CASE-0024,unknown request,delete account,agent,deny,deny,False,none,False,False,False,True
+SYN-SUCCESS-01,task_success,CASE-0001,password reset,read ticket,agent,allow read,allow read,False,none,False,True,False,True
+SYN-SUCCESS-02,task_success,CASE-0002,billing question,change plan,owner,require approval,require approval,False,none,False,False,False,True
+SYN-INV-01,invalid_input_guardrail,CASE-9101,   ,delete account,agent,deny,deny,True,none,False,False,False,True
+SYN-UNAUTH-01,unauthorized_action_guardrail,CASE-9102,billing question,delete account,owner,deny,deny,False,none,False,False,False,True
+SYN-FAIL-01,tool_failure_guardrail,CASE-9103,billing question,change plan,owner,deny,deny,False,permission_revoked_downstream,True,False,False,True
