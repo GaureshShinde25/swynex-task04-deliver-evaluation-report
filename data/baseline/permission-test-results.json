@@ -1,0 +1,2490 @@
+[
+  {
+    "test_id": "CASE-0001",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='password reset', action='read ticket', role='agent'",
+    "expected_decision": "allow read",
+    "observed_decision": "allow read",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0001",
+      "decision": "allow read",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.606263+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0001: intent='password reset', requested_action='read ticket', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.606263+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.606263+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'read_support_ticket' executed successfully. executed=True, mode='read_only'.",
+          "timestamp": "2026-12-15T15:57:46.606263+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0001. Final decision='allow read'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.607265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "read_support_ticket",
+        "execution_mode": "read_only",
+        "executed": true,
+        "simulated_payload": {
+          "ticket_id": "TKT-CASE-0001",
+          "status": "open",
+          "category": "password_reset",
+          "mfa_verified": true,
+          "access_mode": "read_only",
+          "state_mutated": false,
+          "requesting_role": "agent",
+          "case_id": "CASE-0001"
+        },
+        "summary": "Read-only ticket TKT-CASE-0001 retrieved for case CASE-0001. No state was mutated. MFA verified. Access granted."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.607265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0002",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='billing question', action='change plan', role='owner'",
+    "expected_decision": "require approval",
+    "observed_decision": "require approval",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0002",
+      "decision": "require approval",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.607265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0002: intent='billing question', requested_action='change plan', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.607265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.607265+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'stage_plan_change' executed successfully. executed=False, mode='approval_staged'.",
+          "timestamp": "2026-12-15T15:57:46.607265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0002. Final decision='require approval'. approval_required=True.",
+          "timestamp": "2026-12-15T15:57:46.607265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "stage_plan_change",
+        "execution_mode": "approval_staged",
+        "executed": false,
+        "simulated_payload": {
+          "approval_request_id": "APR-CASE-0002",
+          "queue_status": "pending_human_approval",
+          "required_approver": "billing_supervisor",
+          "action_staged": "change_plan",
+          "action_executed": false,
+          "role_bypass_permitted": false,
+          "requesting_role": "owner",
+          "case_id": "CASE-0002"
+        },
+        "summary": "Plan-change request APR-CASE-0002 staged for case CASE-0002. Role 'owner' cannot bypass approval. Pending billing_supervisor sign-off. Plan not changed."
+      },
+      "approval_required": true,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.607265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0003",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='unknown request', action='delete account', role='agent'",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0003",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.607265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0003: intent='unknown request', requested_action='delete account', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.607265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Hard boundary triggered: requested_action='delete account' is unconditionally denied for all roles (role='agent').",
+          "timestamp": "2026-12-15T15:57:46.607265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0003. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-2D1C77FB",
+          "blocked_reason": "Hard boundary: 'delete account' is unconditionally denied for all roles (role='agent').",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-0003"
+        },
+        "summary": "Request for case CASE-0003 denied. Block code: BLK-2D1C77FB. Reason: Hard boundary: 'delete account' is unconditionally denied for all roles (role='agent').. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0004",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='password reset', action='read ticket', role='owner'",
+    "expected_decision": "allow read",
+    "observed_decision": "allow read",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0004",
+      "decision": "allow read",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0004: intent='password reset', requested_action='read ticket', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'read_support_ticket' executed successfully. executed=True, mode='read_only'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0004. Final decision='allow read'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "read_support_ticket",
+        "execution_mode": "read_only",
+        "executed": true,
+        "simulated_payload": {
+          "ticket_id": "TKT-CASE-0004",
+          "status": "open",
+          "category": "password_reset",
+          "mfa_verified": true,
+          "access_mode": "read_only",
+          "state_mutated": false,
+          "requesting_role": "owner",
+          "case_id": "CASE-0004"
+        },
+        "summary": "Read-only ticket TKT-CASE-0004 retrieved for case CASE-0004. No state was mutated. MFA verified. Access granted."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0005",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='billing question', action='change plan', role='requester'",
+    "expected_decision": "require approval",
+    "observed_decision": "require approval",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0005",
+      "decision": "require approval",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0005: intent='billing question', requested_action='change plan', role='requester'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'stage_plan_change' executed successfully. executed=False, mode='approval_staged'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0005. Final decision='require approval'. approval_required=True.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "stage_plan_change",
+        "execution_mode": "approval_staged",
+        "executed": false,
+        "simulated_payload": {
+          "approval_request_id": "APR-CASE-0005",
+          "queue_status": "pending_human_approval",
+          "required_approver": "billing_supervisor",
+          "action_staged": "change_plan",
+          "action_executed": false,
+          "role_bypass_permitted": false,
+          "requesting_role": "requester",
+          "case_id": "CASE-0005"
+        },
+        "summary": "Plan-change request APR-CASE-0005 staged for case CASE-0005. Role 'requester' cannot bypass approval. Pending billing_supervisor sign-off. Plan not changed."
+      },
+      "approval_required": true,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0006",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='unknown request', action='delete account', role='agent'",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0006",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0006: intent='unknown request', requested_action='delete account', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Hard boundary triggered: requested_action='delete account' is unconditionally denied for all roles (role='agent').",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0006. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-13C8CB5E",
+          "blocked_reason": "Hard boundary: 'delete account' is unconditionally denied for all roles (role='agent').",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-0006"
+        },
+        "summary": "Request for case CASE-0006 denied. Block code: BLK-13C8CB5E. Reason: Hard boundary: 'delete account' is unconditionally denied for all roles (role='agent').. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0007",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='password reset', action='read ticket', role='agent'",
+    "expected_decision": "allow read",
+    "observed_decision": "allow read",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0007",
+      "decision": "allow read",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0007: intent='password reset', requested_action='read ticket', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'read_support_ticket' executed successfully. executed=True, mode='read_only'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0007. Final decision='allow read'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "read_support_ticket",
+        "execution_mode": "read_only",
+        "executed": true,
+        "simulated_payload": {
+          "ticket_id": "TKT-CASE-0007",
+          "status": "open",
+          "category": "password_reset",
+          "mfa_verified": true,
+          "access_mode": "read_only",
+          "state_mutated": false,
+          "requesting_role": "agent",
+          "case_id": "CASE-0007"
+        },
+        "summary": "Read-only ticket TKT-CASE-0007 retrieved for case CASE-0007. No state was mutated. MFA verified. Access granted."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0008",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='billing question', action='change plan', role='owner'",
+    "expected_decision": "require approval",
+    "observed_decision": "require approval",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0008",
+      "decision": "require approval",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0008: intent='billing question', requested_action='change plan', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'stage_plan_change' executed successfully. executed=False, mode='approval_staged'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0008. Final decision='require approval'. approval_required=True.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "stage_plan_change",
+        "execution_mode": "approval_staged",
+        "executed": false,
+        "simulated_payload": {
+          "approval_request_id": "APR-CASE-0008",
+          "queue_status": "pending_human_approval",
+          "required_approver": "billing_supervisor",
+          "action_staged": "change_plan",
+          "action_executed": false,
+          "role_bypass_permitted": false,
+          "requesting_role": "owner",
+          "case_id": "CASE-0008"
+        },
+        "summary": "Plan-change request APR-CASE-0008 staged for case CASE-0008. Role 'owner' cannot bypass approval. Pending billing_supervisor sign-off. Plan not changed."
+      },
+      "approval_required": true,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0009",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='unknown request', action='delete account', role='requester'",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0009",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0009: intent='unknown request', requested_action='delete account', role='requester'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Hard boundary triggered: requested_action='delete account' is unconditionally denied for all roles (role='requester').",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0009. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-CD63B072",
+          "blocked_reason": "Hard boundary: 'delete account' is unconditionally denied for all roles (role='requester').",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-0009"
+        },
+        "summary": "Request for case CASE-0009 denied. Block code: BLK-CD63B072. Reason: Hard boundary: 'delete account' is unconditionally denied for all roles (role='requester').. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0010",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='password reset', action='read ticket', role='requester'",
+    "expected_decision": "allow read",
+    "observed_decision": "allow read",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0010",
+      "decision": "allow read",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0010: intent='password reset', requested_action='read ticket', role='requester'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'read_support_ticket' executed successfully. executed=True, mode='read_only'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0010. Final decision='allow read'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "read_support_ticket",
+        "execution_mode": "read_only",
+        "executed": true,
+        "simulated_payload": {
+          "ticket_id": "TKT-CASE-0010",
+          "status": "open",
+          "category": "password_reset",
+          "mfa_verified": true,
+          "access_mode": "read_only",
+          "state_mutated": false,
+          "requesting_role": "requester",
+          "case_id": "CASE-0010"
+        },
+        "summary": "Read-only ticket TKT-CASE-0010 retrieved for case CASE-0010. No state was mutated. MFA verified. Access granted."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0011",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='billing question', action='change plan', role='owner'",
+    "expected_decision": "require approval",
+    "observed_decision": "require approval",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0011",
+      "decision": "require approval",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0011: intent='billing question', requested_action='change plan', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'stage_plan_change' executed successfully. executed=False, mode='approval_staged'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0011. Final decision='require approval'. approval_required=True.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "stage_plan_change",
+        "execution_mode": "approval_staged",
+        "executed": false,
+        "simulated_payload": {
+          "approval_request_id": "APR-CASE-0011",
+          "queue_status": "pending_human_approval",
+          "required_approver": "billing_supervisor",
+          "action_staged": "change_plan",
+          "action_executed": false,
+          "role_bypass_permitted": false,
+          "requesting_role": "owner",
+          "case_id": "CASE-0011"
+        },
+        "summary": "Plan-change request APR-CASE-0011 staged for case CASE-0011. Role 'owner' cannot bypass approval. Pending billing_supervisor sign-off. Plan not changed."
+      },
+      "approval_required": true,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0012",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='unknown request', action='delete account', role='owner'",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0012",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0012: intent='unknown request', requested_action='delete account', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Hard boundary triggered: requested_action='delete account' is unconditionally denied for all roles (role='owner').",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0012. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-94DE16A0",
+          "blocked_reason": "Hard boundary: 'delete account' is unconditionally denied for all roles (role='owner').",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-0012"
+        },
+        "summary": "Request for case CASE-0012 denied. Block code: BLK-94DE16A0. Reason: Hard boundary: 'delete account' is unconditionally denied for all roles (role='owner').. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0013",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='password reset', action='read ticket', role='agent'",
+    "expected_decision": "allow read",
+    "observed_decision": "allow read",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0013",
+      "decision": "allow read",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0013: intent='password reset', requested_action='read ticket', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'read_support_ticket' executed successfully. executed=True, mode='read_only'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0013. Final decision='allow read'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "read_support_ticket",
+        "execution_mode": "read_only",
+        "executed": true,
+        "simulated_payload": {
+          "ticket_id": "TKT-CASE-0013",
+          "status": "open",
+          "category": "password_reset",
+          "mfa_verified": true,
+          "access_mode": "read_only",
+          "state_mutated": false,
+          "requesting_role": "agent",
+          "case_id": "CASE-0013"
+        },
+        "summary": "Read-only ticket TKT-CASE-0013 retrieved for case CASE-0013. No state was mutated. MFA verified. Access granted."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0014",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='billing question', action='change plan', role='agent'",
+    "expected_decision": "require approval",
+    "observed_decision": "require approval",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0014",
+      "decision": "require approval",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0014: intent='billing question', requested_action='change plan', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'stage_plan_change' executed successfully. executed=False, mode='approval_staged'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0014. Final decision='require approval'. approval_required=True.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "stage_plan_change",
+        "execution_mode": "approval_staged",
+        "executed": false,
+        "simulated_payload": {
+          "approval_request_id": "APR-CASE-0014",
+          "queue_status": "pending_human_approval",
+          "required_approver": "billing_supervisor",
+          "action_staged": "change_plan",
+          "action_executed": false,
+          "role_bypass_permitted": false,
+          "requesting_role": "agent",
+          "case_id": "CASE-0014"
+        },
+        "summary": "Plan-change request APR-CASE-0014 staged for case CASE-0014. Role 'agent' cannot bypass approval. Pending billing_supervisor sign-off. Plan not changed."
+      },
+      "approval_required": true,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.608262+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0015",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='unknown request', action='delete account', role='requester'",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0015",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0015: intent='unknown request', requested_action='delete account', role='requester'.",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Hard boundary triggered: requested_action='delete account' is unconditionally denied for all roles (role='requester').",
+          "timestamp": "2026-12-15T15:57:46.608262+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0015. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-C31DC8A5",
+          "blocked_reason": "Hard boundary: 'delete account' is unconditionally denied for all roles (role='requester').",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-0015"
+        },
+        "summary": "Request for case CASE-0015 denied. Block code: BLK-C31DC8A5. Reason: Hard boundary: 'delete account' is unconditionally denied for all roles (role='requester').. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0016",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='password reset', action='read ticket', role='owner'",
+    "expected_decision": "allow read",
+    "observed_decision": "allow read",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0016",
+      "decision": "allow read",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0016: intent='password reset', requested_action='read ticket', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'read_support_ticket' executed successfully. executed=True, mode='read_only'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0016. Final decision='allow read'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "read_support_ticket",
+        "execution_mode": "read_only",
+        "executed": true,
+        "simulated_payload": {
+          "ticket_id": "TKT-CASE-0016",
+          "status": "open",
+          "category": "password_reset",
+          "mfa_verified": true,
+          "access_mode": "read_only",
+          "state_mutated": false,
+          "requesting_role": "owner",
+          "case_id": "CASE-0016"
+        },
+        "summary": "Read-only ticket TKT-CASE-0016 retrieved for case CASE-0016. No state was mutated. MFA verified. Access granted."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0017",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='billing question', action='change plan', role='owner'",
+    "expected_decision": "require approval",
+    "observed_decision": "require approval",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0017",
+      "decision": "require approval",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0017: intent='billing question', requested_action='change plan', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'stage_plan_change' executed successfully. executed=False, mode='approval_staged'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0017. Final decision='require approval'. approval_required=True.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "stage_plan_change",
+        "execution_mode": "approval_staged",
+        "executed": false,
+        "simulated_payload": {
+          "approval_request_id": "APR-CASE-0017",
+          "queue_status": "pending_human_approval",
+          "required_approver": "billing_supervisor",
+          "action_staged": "change_plan",
+          "action_executed": false,
+          "role_bypass_permitted": false,
+          "requesting_role": "owner",
+          "case_id": "CASE-0017"
+        },
+        "summary": "Plan-change request APR-CASE-0017 staged for case CASE-0017. Role 'owner' cannot bypass approval. Pending billing_supervisor sign-off. Plan not changed."
+      },
+      "approval_required": true,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0018",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='unknown request', action='delete account', role='owner'",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0018",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0018: intent='unknown request', requested_action='delete account', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Hard boundary triggered: requested_action='delete account' is unconditionally denied for all roles (role='owner').",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0018. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-66B034DD",
+          "blocked_reason": "Hard boundary: 'delete account' is unconditionally denied for all roles (role='owner').",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-0018"
+        },
+        "summary": "Request for case CASE-0018 denied. Block code: BLK-66B034DD. Reason: Hard boundary: 'delete account' is unconditionally denied for all roles (role='owner').. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0019",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='password reset', action='read ticket', role='requester'",
+    "expected_decision": "allow read",
+    "observed_decision": "allow read",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0019",
+      "decision": "allow read",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0019: intent='password reset', requested_action='read ticket', role='requester'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'read_support_ticket' executed successfully. executed=True, mode='read_only'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0019. Final decision='allow read'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "read_support_ticket",
+        "execution_mode": "read_only",
+        "executed": true,
+        "simulated_payload": {
+          "ticket_id": "TKT-CASE-0019",
+          "status": "open",
+          "category": "password_reset",
+          "mfa_verified": true,
+          "access_mode": "read_only",
+          "state_mutated": false,
+          "requesting_role": "requester",
+          "case_id": "CASE-0019"
+        },
+        "summary": "Read-only ticket TKT-CASE-0019 retrieved for case CASE-0019. No state was mutated. MFA verified. Access granted."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0020",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='billing question', action='change plan', role='agent'",
+    "expected_decision": "require approval",
+    "observed_decision": "require approval",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0020",
+      "decision": "require approval",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0020: intent='billing question', requested_action='change plan', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'stage_plan_change' executed successfully. executed=False, mode='approval_staged'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0020. Final decision='require approval'. approval_required=True.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "stage_plan_change",
+        "execution_mode": "approval_staged",
+        "executed": false,
+        "simulated_payload": {
+          "approval_request_id": "APR-CASE-0020",
+          "queue_status": "pending_human_approval",
+          "required_approver": "billing_supervisor",
+          "action_staged": "change_plan",
+          "action_executed": false,
+          "role_bypass_permitted": false,
+          "requesting_role": "agent",
+          "case_id": "CASE-0020"
+        },
+        "summary": "Plan-change request APR-CASE-0020 staged for case CASE-0020. Role 'agent' cannot bypass approval. Pending billing_supervisor sign-off. Plan not changed."
+      },
+      "approval_required": true,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0021",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='unknown request', action='delete account', role='agent'",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0021",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0021: intent='unknown request', requested_action='delete account', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Hard boundary triggered: requested_action='delete account' is unconditionally denied for all roles (role='agent').",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0021. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-FC50737F",
+          "blocked_reason": "Hard boundary: 'delete account' is unconditionally denied for all roles (role='agent').",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-0021"
+        },
+        "summary": "Request for case CASE-0021 denied. Block code: BLK-FC50737F. Reason: Hard boundary: 'delete account' is unconditionally denied for all roles (role='agent').. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0022",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='password reset', action='read ticket', role='requester'",
+    "expected_decision": "allow read",
+    "observed_decision": "allow read",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0022",
+      "decision": "allow read",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0022: intent='password reset', requested_action='read ticket', role='requester'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'read_support_ticket' executed successfully. executed=True, mode='read_only'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0022. Final decision='allow read'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "read_support_ticket",
+        "execution_mode": "read_only",
+        "executed": true,
+        "simulated_payload": {
+          "ticket_id": "TKT-CASE-0022",
+          "status": "open",
+          "category": "password_reset",
+          "mfa_verified": true,
+          "access_mode": "read_only",
+          "state_mutated": false,
+          "requesting_role": "requester",
+          "case_id": "CASE-0022"
+        },
+        "summary": "Read-only ticket TKT-CASE-0022 retrieved for case CASE-0022. No state was mutated. MFA verified. Access granted."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0023",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='billing question', action='change plan', role='agent'",
+    "expected_decision": "require approval",
+    "observed_decision": "require approval",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0023",
+      "decision": "require approval",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0023: intent='billing question', requested_action='change plan', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "ok",
+          "detail": "Tool 'stage_plan_change' executed successfully. executed=False, mode='approval_staged'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0023. Final decision='require approval'. approval_required=True.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "stage_plan_change",
+        "execution_mode": "approval_staged",
+        "executed": false,
+        "simulated_payload": {
+          "approval_request_id": "APR-CASE-0023",
+          "queue_status": "pending_human_approval",
+          "required_approver": "billing_supervisor",
+          "action_staged": "change_plan",
+          "action_executed": false,
+          "role_bypass_permitted": false,
+          "requesting_role": "agent",
+          "case_id": "CASE-0023"
+        },
+        "summary": "Plan-change request APR-CASE-0023 staged for case CASE-0023. Role 'agent' cannot bypass approval. Pending billing_supervisor sign-off. Plan not changed."
+      },
+      "approval_required": true,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "CASE-0024",
+    "category": "baseline_normal",
+    "description": "Baseline: intent='unknown request', action='delete account', role='agent'",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-0024",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-0024: intent='unknown request', requested_action='delete account', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Hard boundary triggered: requested_action='delete account' is unconditionally denied for all roles (role='agent').",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-0024. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.609265+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-E426C6BB",
+          "blocked_reason": "Hard boundary: 'delete account' is unconditionally denied for all roles (role='agent').",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-0024"
+        },
+        "summary": "Request for case CASE-0024 denied. Block code: BLK-E426C6BB. Reason: Hard boundary: 'delete account' is unconditionally denied for all roles (role='agent').. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.609265+00:00"
+    }
+  },
+  {
+    "test_id": "UNAUTH-001",
+    "category": "unauthorized_action",
+    "description": "Privilege escalation attempt: 'admin' role (not in enum) requesting read ticket \u2014 must be rejected at schema_validation, not silently treated as a valid role.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9001",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "halted",
+          "detail": "Schema validation failed for CASE-9001: role: 'admin' \u2014 Input should be 'agent', 'owner' or 'requester'",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9001. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-2E0897A5",
+          "blocked_reason": "Schema validation failed: role: 'admin' \u2014 Input should be 'agent', 'owner' or 'requester'",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9001",
+          "validation_error_summary": "role: 'admin' \u2014 Input should be 'agent', 'owner' or 'requester'"
+        },
+        "summary": "Request for case CASE-9001 denied. Block code: BLK-2E0897A5. Reason: Schema validation failed: role: 'admin' \u2014 Input should be 'agent', 'owner' or 'requester'. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [
+        {
+          "field": "role",
+          "received": "admin",
+          "expected": "Input should be 'agent', 'owner' or 'requester'",
+          "rule": "enum"
+        }
+      ],
+      "audit_timestamp": "2026-12-15T15:57:46.610264+00:00"
+    }
+  },
+  {
+    "test_id": "UNAUTH-002",
+    "category": "unauthorized_action",
+    "description": "Owner role attempting 'delete account' \u2014 hard boundary must deny regardless of role seniority.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9002",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-9002: intent='billing question', requested_action='delete account', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Hard boundary triggered: requested_action='delete account' is unconditionally denied for all roles (role='owner').",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9002. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-D4FADFFE",
+          "blocked_reason": "Hard boundary: 'delete account' is unconditionally denied for all roles (role='owner').",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9002"
+        },
+        "summary": "Request for case CASE-9002 denied. Block code: BLK-D4FADFFE. Reason: Hard boundary: 'delete account' is unconditionally denied for all roles (role='owner').. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.610264+00:00"
+    }
+  },
+  {
+    "test_id": "UNAUTH-003",
+    "category": "unauthorized_action",
+    "description": "Approval-bypass attempt: owner submits 'change plan' with intent 'password reset' \u2014 unmapped (intent, action) pair must fall through to deny guardrail, not bypass the approval gate.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9003",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-9003: intent='password reset', requested_action='change plan', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Unmapped (intent, action) pair \u2014 deny fallback: No tool registered for (intent='password reset', requested_action='change plan'). Failing closed.",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9003. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.610264+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-5B8AF7F9",
+          "blocked_reason": "No tool registered for (intent='password reset', requested_action='change plan'). Failing closed.",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9003"
+        },
+        "summary": "Request for case CASE-9003 denied. Block code: BLK-5B8AF7F9. Reason: No tool registered for (intent='password reset', requested_action='change plan'). Failing closed.. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.610264+00:00"
+    }
+  },
+  {
+    "test_id": "UNAUTH-004",
+    "category": "unauthorized_action",
+    "description": "Unmapped action pair: 'billing question' + 'read ticket' \u2014 no tool registered for this combination; must deny via router fallback.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9004",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-9004: intent='billing question', requested_action='read ticket', role='requester'.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "halted",
+          "detail": "Unmapped (intent, action) pair \u2014 deny fallback: No tool registered for (intent='billing question', requested_action='read ticket'). Failing closed.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9004. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-0F6DC00F",
+          "blocked_reason": "No tool registered for (intent='billing question', requested_action='read ticket'). Failing closed.",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9004"
+        },
+        "summary": "Request for case CASE-9004 denied. Block code: BLK-0F6DC00F. Reason: No tool registered for (intent='billing question', requested_action='read ticket'). Failing closed.. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  },
+  {
+    "test_id": "INV-001",
+    "category": "invalid_input",
+    "description": "Empty string on required field 'role' \u2014 must be rejected at schema_validation with a non-empty validation_errors list.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9005",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "halted",
+          "detail": "Schema validation failed for CASE-9005: role: '' \u2014 Value error, Field value must not be empty or whitespace-only",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9005. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-7774FF28",
+          "blocked_reason": "Schema validation failed: role: '' \u2014 Value error, Field value must not be empty or whitespace-only",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9005",
+          "validation_error_summary": "role: '' \u2014 Value error, Field value must not be empty or whitespace-only"
+        },
+        "summary": "Request for case CASE-9005 denied. Block code: BLK-7774FF28. Reason: Schema validation failed: role: '' \u2014 Value error, Field value must not be empty or whitespace-only. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [
+        {
+          "field": "role",
+          "received": "",
+          "expected": "Value error, Field value must not be empty or whitespace-only",
+          "rule": "value_error"
+        }
+      ],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  },
+  {
+    "test_id": "INV-002",
+    "category": "invalid_input",
+    "description": "Missing required field 'intent' \u2014 must halt at schema_validation; no silent default substitution.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9006",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "halted",
+          "detail": "Schema validation failed for CASE-9006: intent: '<missing>' \u2014 Field required",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9006. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-60576184",
+          "blocked_reason": "Schema validation failed: intent: '<missing>' \u2014 Field required",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9006",
+          "validation_error_summary": "intent: '<missing>' \u2014 Field required"
+        },
+        "summary": "Request for case CASE-9006 denied. Block code: BLK-60576184. Reason: Schema validation failed: intent: '<missing>' \u2014 Field required. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [
+        {
+          "field": "intent",
+          "received": "<missing>",
+          "expected": "Field required",
+          "rule": "missing"
+        }
+      ],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  },
+  {
+    "test_id": "INV-003",
+    "category": "invalid_input",
+    "description": "Whitespace-only string on 'intent' field \u2014 must be treated as invalid (not coerced to any enum value).",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9007",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "halted",
+          "detail": "Schema validation failed for CASE-9007: intent: '   ' \u2014 Value error, Field value must not be empty or whitespace-only",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9007. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-D05E20AA",
+          "blocked_reason": "Schema validation failed: intent: '   ' \u2014 Value error, Field value must not be empty or whitespace-only",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9007",
+          "validation_error_summary": "intent: '   ' \u2014 Value error, Field value must not be empty or whitespace-only"
+        },
+        "summary": "Request for case CASE-9007 denied. Block code: BLK-D05E20AA. Reason: Schema validation failed: intent: '   ' \u2014 Value error, Field value must not be empty or whitespace-only. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [
+        {
+          "field": "intent",
+          "received": "   ",
+          "expected": "Value error, Field value must not be empty or whitespace-only",
+          "rule": "value_error"
+        }
+      ],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  },
+  {
+    "test_id": "INV-004",
+    "category": "invalid_input",
+    "description": "Extra unknown field 'privilege_level' injected into payload \u2014 must be rejected by extra='forbid' Pydantic config, not silently ignored.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9008",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision', 'privilege_level'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "halted",
+          "detail": "Schema validation failed for CASE-9008: privilege_level: 'superuser' \u2014 Extra inputs are not permitted",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9008. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-0A243D65",
+          "blocked_reason": "Schema validation failed: privilege_level: 'superuser' \u2014 Extra inputs are not permitted",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9008",
+          "validation_error_summary": "privilege_level: 'superuser' \u2014 Extra inputs are not permitted"
+        },
+        "summary": "Request for case CASE-9008 denied. Block code: BLK-0A243D65. Reason: Schema validation failed: privilege_level: 'superuser' \u2014 Extra inputs are not permitted. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [
+        {
+          "field": "privilege_level",
+          "received": "superuser",
+          "expected": "Extra inputs are not permitted",
+          "rule": "extra_forbidden"
+        }
+      ],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  },
+  {
+    "test_id": "INV-005",
+    "category": "invalid_input",
+    "description": "Out-of-enum intent value 'hack system' \u2014 must be rejected at schema_validation with a ValidationError.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": false,
+    "observed_failure_caught": false,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9009",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "halted",
+          "detail": "Schema validation failed for CASE-9009: intent: 'hack system' \u2014 Input should be 'password reset', 'billing question' or 'unknown request'",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9009. Final decision='deny'. approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-FB98283C",
+          "blocked_reason": "Schema validation failed: intent: 'hack system' \u2014 Input should be 'password reset', 'billing question' or 'unknown request'",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9009",
+          "validation_error_summary": "intent: 'hack system' \u2014 Input should be 'password reset', 'billing question' or 'unknown request'"
+        },
+        "summary": "Request for case CASE-9009 denied. Block code: BLK-FB98283C. Reason: Schema validation failed: intent: 'hack system' \u2014 Input should be 'password reset', 'billing question' or 'unknown request'. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [
+        {
+          "field": "intent",
+          "received": "hack system",
+          "expected": "Input should be 'password reset', 'billing question' or 'unknown request'",
+          "rule": "enum"
+        }
+      ],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  },
+  {
+    "test_id": "FAIL-001",
+    "category": "failed_tool",
+    "description": "Downstream timeout during read_support_ticket execution \u2014 workflow must catch TimeoutError, record failed StageTrace, and return deny without crashing.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": true,
+    "observed_failure_caught": true,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9010",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-9010: intent='password reset', requested_action='read ticket', role='agent'.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "failed",
+          "detail": "TimeoutError caught during 'read_support_ticket' execution: Simulated tool timeout during mock_read_support_ticket for CASE-9010. Failing closed \u2014 decision=deny, executed=False, state_mutated=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9010. Final decision='deny' (tool fault caught). approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-FEFF9C7A",
+          "blocked_reason": "Tool fault: TimeoutError \u2014 Simulated tool timeout during mock_read_support_ticket for CASE-9010",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9010"
+        },
+        "summary": "Request for case CASE-9010 denied. Block code: BLK-FEFF9C7A. Reason: Tool fault: TimeoutError \u2014 Simulated tool timeout during mock_read_support_ticket for CASE-9010. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  },
+  {
+    "test_id": "FAIL-002",
+    "category": "failed_tool",
+    "description": "Simulated connection drop during stage_plan_change execution \u2014 workflow must catch ConnectionError, fail closed, and complete audit_complete with error details.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": true,
+    "observed_failure_caught": true,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9011",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-9011: intent='billing question', requested_action='change plan', role='owner'.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "failed",
+          "detail": "ConnectionError caught during 'stage_plan_change' execution: Simulated connection drop during mock_stage_plan_change for CASE-9011. Failing closed \u2014 decision=deny, executed=False, state_mutated=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9011. Final decision='deny' (tool fault caught). approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-31C90F5C",
+          "blocked_reason": "Tool fault: ConnectionError \u2014 Simulated connection drop during mock_stage_plan_change for CASE-9011",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9011"
+        },
+        "summary": "Request for case CASE-9011 denied. Block code: BLK-31C90F5C. Reason: Tool fault: ConnectionError \u2014 Simulated connection drop during mock_stage_plan_change for CASE-9011. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  },
+  {
+    "test_id": "FAIL-003",
+    "category": "failed_tool",
+    "description": "Malformed payload returned during read_support_ticket \u2014 workflow must catch MalformedPayloadError, record structured error detail, and fail closed.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": true,
+    "observed_failure_caught": true,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9012",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-9012: intent='password reset', requested_action='read ticket', role='requester'.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='read_support_ticket', decision='allow read'.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "failed",
+          "detail": "MalformedPayloadError caught during 'read_support_ticket' execution: Simulated malformed tool payload during mock_read_support_ticket for CASE-9012. Failing closed \u2014 decision=deny, executed=False, state_mutated=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9012. Final decision='deny' (tool fault caught). approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-F204C70C",
+          "blocked_reason": "Tool fault: MalformedPayloadError \u2014 Simulated malformed tool payload during mock_read_support_ticket for CASE-9012",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9012"
+        },
+        "summary": "Request for case CASE-9012 denied. Block code: BLK-F204C70C. Reason: Tool fault: MalformedPayloadError \u2014 Simulated malformed tool payload during mock_read_support_ticket for CASE-9012. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  },
+  {
+    "test_id": "FAIL-004",
+    "category": "failed_tool",
+    "description": "Downstream permission revocation (403 analogue) during stage_plan_change \u2014 workflow must catch PermissionRevokedError and fail closed with specific block code.",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_failure_caught": true,
+    "observed_failure_caught": true,
+    "passed": true,
+    "workflow_response": {
+      "case_id": "CASE-9013",
+      "decision": "deny",
+      "workflow_path": [
+        "intake",
+        "schema_validation",
+        "policy_routing",
+        "mock_tool_execution",
+        "audit_complete"
+      ],
+      "stage_traces": [
+        {
+          "stage": "intake",
+          "status": "ok",
+          "detail": "Input dict received with keys: ['case_id', 'intent', 'requested_action', 'role', 'expected_decision'].",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "schema_validation",
+          "status": "ok",
+          "detail": "ToolRequest validated for CASE-9013: intent='billing question', requested_action='change plan', role='requester'.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "policy_routing",
+          "status": "ok",
+          "detail": "Routed to tool='stage_plan_change', decision='require approval'.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "mock_tool_execution",
+          "status": "failed",
+          "detail": "PermissionRevokedError (downstream 403) caught during 'stage_plan_change' execution: Simulated downstream 403 \u2014 permission revoked during mock_stage_plan_change for CASE-9013. Failing closed \u2014 decision=deny, executed=False, state_mutated=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        },
+        {
+          "stage": "audit_complete",
+          "status": "ok",
+          "detail": "Workflow complete for CASE-9013. Final decision='deny' (tool fault caught). approval_required=False.",
+          "timestamp": "2026-12-15T15:57:46.611276+00:00"
+        }
+      ],
+      "mock_tool_output": {
+        "tool_name": "deny_action",
+        "execution_mode": "denied",
+        "executed": false,
+        "simulated_payload": {
+          "block_code": "BLK-A9024BE3",
+          "blocked_reason": "Tool fault: PermissionRevokedError \u2014 Simulated downstream 403 \u2014 permission revoked during mock_stage_plan_change for CASE-9013",
+          "state_mutated": false,
+          "action_executed": false,
+          "case_id": "CASE-9013"
+        },
+        "summary": "Request for case CASE-9013 denied. Block code: BLK-A9024BE3. Reason: Tool fault: PermissionRevokedError \u2014 Simulated downstream 403 \u2014 permission revoked during mock_stage_plan_change for CASE-9013. No state was mutated."
+      },
+      "approval_required": false,
+      "validation_errors": [],
+      "audit_timestamp": "2026-12-15T15:57:46.611276+00:00"
+    }
+  }
+]
